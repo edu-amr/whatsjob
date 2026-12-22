@@ -7,6 +7,10 @@ import { cn } from "@/lib/cn";
 
 type MarqueeProps = ComponentProps<"div"> & { label: string; children: ReactNode };
 
+function skipInTabOrder(list: HTMLUListElement | null) {
+  list?.querySelectorAll("a, button").forEach((element) => element.setAttribute("tabindex", "-1"));
+}
+
 export function Marquee({ label, className, children, ...props }: MarqueeProps) {
   const [paused, setPaused] = useState(false);
   const Icon = paused ? PlayIcon : PauseIcon;
@@ -14,19 +18,19 @@ export function Marquee({ label, className, children, ...props }: MarqueeProps) 
   return (
     <div
       data-slot="marquee"
-      className={cn("group relative overflow-clip py-4", className)}
+      className={cn("group relative overflow-clip py-4 motion-reduce:overflow-x-auto", className)}
       {...props}
     >
       <div
         className={cn(
-          "flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none",
+          "flex w-max animate-marquee group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] motion-reduce:animate-none",
           paused && "[animation-play-state:paused]",
         )}
       >
         <ul aria-label={label} className="flex shrink-0 items-center gap-12 pr-12">
           {children}
         </ul>
-        <ul aria-hidden className="flex shrink-0 items-center gap-12 pr-12">
+        <ul aria-hidden ref={skipInTabOrder} className="flex shrink-0 items-center gap-12 pr-12">
           {children}
         </ul>
       </div>

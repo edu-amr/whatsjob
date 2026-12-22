@@ -12,7 +12,7 @@ import {
 
 import { cn } from "@/lib/cn";
 
-const QUERY = "(min-height: 560px) and (prefers-reduced-motion: no-preference)";
+const QUERY = "(min-height: 640px) and (prefers-reduced-motion: no-preference)";
 
 function subscribe(onChange: () => void) {
   const media = window.matchMedia(QUERY);
@@ -72,22 +72,23 @@ export function ScrollTrack({
   return (
     <section
       data-slot="scroll-track"
-      className={cn("scroll-mt-header pt-20", !pinned && "pb-20", className)}
+      className={cn("scroll-mt-header", !pinned && "py-20", className)}
       {...props}
     >
-      <div className="container-page">{header}</div>
       <div ref={runwayRef} style={pinned ? { height: `calc(100dvh + ${distance}px)` } : undefined}>
         <div
           className={cn(
             pinned && "sticky top-0 flex h-dvh flex-col justify-center overflow-clip pt-header",
           )}
         >
+          <div className="container-page">{header}</div>
           <ol
             ref={trackRef}
             onFocus={reveal}
             className={cn(
               "relative flex gap-6 px-[max(1.5rem,calc((100vw-72rem)/2))]",
-              pinned ? "w-max" : "mt-6 snap-x snap-mandatory overflow-x-auto pb-4",
+              "mt-8",
+              pinned ? "w-max" : "snap-x snap-mandatory overflow-x-auto pb-4",
             )}
           >
             {children}

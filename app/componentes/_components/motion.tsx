@@ -1,5 +1,6 @@
 "use client";
 
+import { UsersGroupRoundedIcon } from "@solar-icons/react/bold-duotone";
 import { useState } from "react";
 
 import { AnimatedList } from "@/components/ui/animated-list";
@@ -8,7 +9,10 @@ import { Card, CardTitle } from "@/components/ui/card";
 import { Carousel, CarouselItem } from "@/components/ui/carousel";
 import { Marquee } from "@/components/ui/marquee";
 import { MediaCard } from "@/components/ui/media-card";
+import { Neck } from "@/components/ui/neck";
+import { Notch } from "@/components/ui/notch";
 import { Reveal } from "@/components/ui/reveal";
+import { SectionTag } from "@/components/ui/section-tag";
 
 import { Example, Section } from "./showcase";
 
@@ -50,6 +54,21 @@ export function Motion() {
             </li>
           ))}
         </Marquee>
+      </Example>
+      <Example name="SectionTag">
+        <SectionTag icon={<UsersGroupRoundedIcon size={20} />}>Para quem é</SectionTag>
+      </Example>
+      <Example name="Neck">
+        <Neck className="z-0 mx-0 h-16 w-24 text-mint" />
+      </Example>
+      <Example name="Notch" wide className="block">
+        <div className="relative h-48 rounded-[2rem] bg-forest-dark">
+          {(["top-left", "top-right", "bottom-left", "bottom-right"] as const).map((corner) => (
+            <Notch key={corner} corner={corner} className="text-xs font-medium">
+              {corner}
+            </Notch>
+          ))}
+        </div>
       </Example>
       <Example name="MediaCard">
         <MediaCard
