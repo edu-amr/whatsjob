@@ -65,6 +65,27 @@ describe("conversation", () => {
     expect(listSubscribers(database)).toHaveLength(0);
   });
 
+  it.each([
+    "não quero mais receber mensagem",
+    "quero parar de receber",
+    "para de me mandar isso, por favor",
+    "me tira dessa lista",
+    "chega de aviso",
+  ])("unsubscribes without AI: %s", async (message) => {
+    await say("vaga react");
+    await say("quero");
+
+    expect(await say(message.replace(",", ""))).toEqual([REPLIES.unsubscribed]);
+    expect(listSubscribers(database)).toHaveLength(0);
+  });
+
+  it("does not take a sentence starting with quero as accepting the offer", async () => {
+    await say("vaga react");
+    await say("quero ver vagas de java");
+
+    expect(listSubscribers(database)).toHaveLength(0);
+  });
+
   it("alerts only jobs not sent before", async () => {
     await say("vaga react");
     await say("quero");

@@ -16,6 +16,7 @@ export type Memory = {
   offer: { filters: JobFilters; jobIds: number[] } | null;
 };
 
+const ACCEPTED_OFFER = /^((sim|quero|pode( ser)?|aceito|claro)[\s,]*)+( por favor)?[.!]*$/;
 const HISTORY_SIZE = 6;
 const RESULTS = 5;
 
@@ -78,7 +79,7 @@ export async function answer(database: AppDatabase, chat: Chat, memory: Memory, 
 
   if (isAdmin && text.startsWith("adicionar ")) return [addJob(database, message.trim())];
   if (SHORTCUTS[text]) return [SHORTCUTS[text]];
-  if (memory.offer && /^(sim|quero|pode|aceito)\b/.test(text)) {
+  if (memory.offer && ACCEPTED_OFFER.test(text)) {
     return subscribe(database, chat, memory, memory.offer.filters);
   }
 

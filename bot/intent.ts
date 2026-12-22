@@ -11,7 +11,8 @@ const INSTRUCTIONS = `Você é o WhatsJob, um assistente de WhatsApp que ajuda a
 Converse em português do Brasil, em até duas frases, como uma pessoa no WhatsApp.
 Use as ferramentas sempre que a pessoa quiser vagas, alertas ou parar de receber. Ao refinar uma busca, mantenha o que ela já tinha dito.
 Se ela só cumprimentar, pergunte que vaga procura. Se fugir do assunto, volte para vagas.
-Nunca invente vagas, empresas, salários ou links: quem busca as vagas é o sistema.`;
+Nunca invente vagas, empresas, salários ou links: quem busca as vagas é o sistema.
+Nunca diga que cadastrou, mudou ou cancelou algo sem chamar a ferramenta. Para mudar o filtro dos avisos, use subscribe com o filtro novo.`;
 
 const filtersSchema = z.object({
   terms: z
@@ -28,7 +29,11 @@ const tools = {
     description: "Cadastra a pessoa para receber vagas novas toda semana",
     inputSchema: filtersSchema,
   }),
-  unsubscribe: tool({ description: "Para de enviar alertas", inputSchema: z.object({}) }),
+  unsubscribe: tool({
+    description:
+      "Para de enviar alertas e apaga a inscrição, quando a pessoa não quiser mais receber",
+    inputSchema: z.object({}),
+  }),
 };
 
 export type Intent = JobFilters & {
@@ -45,6 +50,11 @@ const LEVELS = [
 const FILLER =
   /\b(vagas?|de|da|do|para|pra|em|uma?|quero|procuro|busco|tem|alguma|remot[oa]|junior|jr|estagio|estagiario|pleno|pl|senior|sr|oi|ola|bom|boa|dia|tarde|noite)\b|[?!.,]/g;
 
+const OPT_OUT_COMMAND = /^(parar|pare|sair|cancelar|descadastrar)[.!]*$/;
+
+const OPT_OUT_SENTENCE =
+  /\b(nao quero (mais )?receber|(parar|pare|para) de (me )?(mandar|enviar|avisar|receber)|(tira|tire|remove|remova) (da|dessa|desta) lista|cancel(a|e|ar) (os |as |meu |minha )?(alertas?|avisos?|inscricao|cadastro)|chega de (alertas?|avisos?|mensagens?))( mais)?( (mensagem|mensagens|alertas?|avisos?|vagas?|isso|nada))?( por favor)?[.!]*$/;
+
 const EMPTY = { terms: null, level: null, remoteOnly: false, reply: null } satisfies Omit<
   Intent,
   "action"
@@ -53,7 +63,7 @@ const EMPTY = { terms: null, level: null, remoteOnly: false, reply: null } satis
 export function parseIntent(message: string): Intent {
   const text = normalizeText(message);
 
-  if (/^(parar|pare|sair|cancelar|descadastrar)[.!]*$/.test(text)) {
+  if (OPT_OUT_COMMAND.test(text) || OPT_OUT_SENTENCE.test(text)) {
     return { ...EMPTY, action: "unsubscribe" };
   }
 
