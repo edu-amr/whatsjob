@@ -19,6 +19,8 @@ services:
         value: "true"
       - key: BOT_ALLOWED_PHONES
         sync: false
+      - key: BOT_PAIRING_PHONE
+        sync: false
       - key: ADMIN_PHONE
         sync: false
       - key: GOOGLE_GENERATIVE_AI_API_KEY

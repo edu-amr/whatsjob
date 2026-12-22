@@ -11,6 +11,16 @@ import { handleMessage } from "./handle-message";
 
 const loadAuthState = useMultiFileAuthState;
 
+async function printPairing(socket: WASocket, qr: string, phone: string | undefined) {
+  if (!phone) {
+    console.warn(await QRCode.toString(qr, { type: "terminal", small: true }));
+    return;
+  }
+
+  const code = await socket.requestPairingCode(phone);
+  console.warn(`Código de pareamento: ${code.slice(0, 4)}-${code.slice(4)}`);
+}
+
 export async function connectWhatsApp(onSocket: (socket: WASocket | null) => void) {
   const folder = join(storageDir(), "whatsapp");
   mkdirSync(folder, { recursive: true });
@@ -24,8 +34,16 @@ export async function connectWhatsApp(onSocket: (socket: WASocket | null) => voi
 
   socket.ev.on("creds.update", saveCreds);
 
+  const pairingPhone = process.env.BOT_PAIRING_PHONE?.replace(/\D/g, "");
+  let codeRequested = false;
+
   socket.ev.on("connection.update", async ({ qr, connection, lastDisconnect }) => {
-    if (qr) console.warn(await QRCode.toString(qr, { type: "terminal", small: true }));
+    if (qr && !codeRequested) {
+      codeRequested = Boolean(pairingPhone);
+      await printPairing(socket, qr, pairingPhone).catch((error) =>
+        console.error("Erro ao gerar o pareamento:", error),
+      );
+    }
 
     if (connection === "open") {
       onSocket(socket);

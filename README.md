@@ -38,6 +38,7 @@ O site abre em `http://localhost:3000`. O bot fica desligado até você ligar.
 | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
 | `BOT_ENABLED`                  | `true` liga o bot. O QR aparece no terminal                                                          |
 | `BOT_ALLOWED_PHONES`           | Se preenchida, o bot só responde a esses números                                                     |
+| `BOT_PAIRING_PHONE`            | Número do bot. Se preenchida, os logs mostram um código de 8 caracteres no lugar do QR               |
 | `ADMIN_PHONE`                  | Número que pode usar `adicionar título \| link`                                                      |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Chave do [AI Studio](https://aistudio.google.com/apikey). Sem ela, o bot entende só comandos simples |
 | `GITHUB_TOKEN`                 | Opcional. Token sem permissões, evita o limite de 60 acessos por hora                                |
@@ -59,6 +60,8 @@ O `render.yaml` cria um serviço web com disco. Disco exige plano pago (cerca de
 2. Preencha as variáveis pedidas.
 3. Abra os logs do serviço no Render (aba **Logs**) e leia o QR no celular do bot, em
    **Aparelhos conectados**. O QR nunca aparece no site.
+   O visor do Render costuma deformar o QR: nesse caso, preencha `BOT_PAIRING_PHONE` e use
+   **Conectar com número de telefone**.
 
 Sem `BOT_ALLOWED_PHONES`, o bot responde a qualquer pessoa que chamar o número no privado. Para
 testar, preencha com o seu número. Quem tem acesso à conta do Render controla a sessão do
