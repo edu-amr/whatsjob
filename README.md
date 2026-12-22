@@ -55,7 +55,7 @@ O site abre em `http://localhost:3000`. O bot fica desligado até você ligar.
 ## Componentes
 
 `npm run storybook` abre o Storybook em `http://localhost:6006`, com os controles de cada
-componente. As stories ficam em `stories/`.
+componente. As stories ficam em `stories/`, um arquivo por componente.
 
 ## Deploy no Render
 

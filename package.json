@@ -46,6 +46,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@storybook/addon-a11y": "^11.0.8",
+    "@storybook/addon-docs": "^11.0.8",
     "@storybook/nextjs-vite": "^11.0.8",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/better-sqlite3": "^9.6.0",

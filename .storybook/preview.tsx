@@ -18,7 +18,12 @@ const preview: Preview = {
       );
     },
   ],
-  parameters: { layout: "padded", nextjs: { appDirectory: true } },
+  tags: ["autodocs"],
+  parameters: {
+    layout: "padded",
+    nextjs: { appDirectory: true },
+    options: { storySort: { order: ["Foundations", "Components", ["Basics", "Charts"]] } },
+  },
 };
 
 export default preview;

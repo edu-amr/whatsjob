@@ -45,8 +45,10 @@ Leia também o `AGENTS.md`: o Next 16 tem guias em `node_modules/next/dist/docs/
 - Tokens ficam em `app/globals.css`. Não escreva cor ou sombra solta no componente.
 - Os componentes são nossos, um arquivo por família em `components/ui`, com `data-slot`, variantes
   em objeto, `className` por último com `cn`. O Radix entra só como comportamento, sem estilo.
-- Todo componente ou variante nova aparece em `/componentes` (noindex) e no Storybook (`stories/`,
-  um arquivo por assunto).
+- Todo componente ou variante nova aparece em `/componentes` (noindex) e no Storybook
+  (`stories/`, um arquivo por componente, em `Foundations`, `Components/Basics` e
+  `Components/Charts`).
+- Gráficos usam só os tokens `chart-1` a `chart-4`, nessa ordem, validados para daltonismo.
 - Ícones: `@solar-icons/react`, `linear` em controles e `bold-duotone` em navegação e destaques.
   Logos de marca vêm do [SVGL](https://svgl.app). **Não use `lucide-react`.**
 - Largura de página: classe `container-page`. Altura do cabeçalho: `h-header` / `scroll-mt-header`.
