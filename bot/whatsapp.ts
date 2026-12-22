@@ -56,11 +56,18 @@ export async function connectWhatsApp(onSocket: (socket: WASocket | null) => voi
       const code = error?.output?.statusCode;
       console.warn(`WhatsApp desconectado (${code})`);
 
-      if (code === DisconnectReason.loggedOut) rmSync(folder, { recursive: true, force: true });
+      if (code === DisconnectReason.connectionReplaced) return;
 
-      if (code !== DisconnectReason.connectionReplaced) {
-        setTimeout(() => connectWhatsApp(onSocket), 5000);
-      }
+      const loggedOut = code === DisconnectReason.loggedOut;
+      if (loggedOut) socket.ev.off("creds.update", saveCreds);
+
+      setTimeout(
+        () => {
+          if (loggedOut) rmSync(folder, { recursive: true, force: true });
+          void connectWhatsApp(onSocket);
+        },
+        loggedOut ? 30_000 : 5000,
+      );
     }
   });
 
