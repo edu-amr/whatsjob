@@ -13,23 +13,35 @@ Next.js, um deploy no Render, SQLite no disco.
 - Commits pequenos em Conventional Commits, **sem `Co-Authored-By` nem menção a IA**.
 - No máximo 3 agentes em paralelo.
 - Imagens (OG e outras): gerar com o Codex CLI.
-- A home mantém o desenho original (foto do celular, botão pulsando, menu lateral). Não redesenhe sem
-  o dono pedir.
+- Interface: siga a seção "Interface" abaixo.
 
 Leia também o `AGENTS.md`: o Next 16 tem guias em `node_modules/next/dist/docs/`.
 
 ## Mapa
 
-| Pasta           | Conteúdo                                                                         |
-| --------------- | -------------------------------------------------------------------------------- |
-| `app/`          | Site: home, `/vagas`, `/vagas/[slug]`, `/privacidade`, sitemap, robots, llms.txt |
-| `bot/`          | Conexão, filtro de mensagens, conversa, IA, inscritos, alertas, agendamentos     |
-| `jobs/`         | Coleta (`sources/`), classificação, consultas, formatação, `JobPosting`          |
-| `db/`           | Esquema, cliente e migrações                                                     |
-| `components/ui` | Botão e diálogo (Radix)                                                          |
-| `lib/`          | Constantes do site e `cn`                                                        |
+| Pasta           | Conteúdo                                                                     |
+| --------------- | ---------------------------------------------------------------------------- |
+| `app/`          | Site: home, `/vagas`, `/vagas/[slug]`, `/privacidade`, `/componentes`, SEO   |
+| `bot/`          | Conexão, filtro de mensagens, conversa, IA, inscritos, alertas, agendamentos |
+| `jobs/`         | Coleta (`sources/`), classificação, consultas, formatação, `JobPosting`      |
+| `db/`           | Esquema, cliente e migrações                                                 |
+| `components/ui` | Biblioteca de componentes própria                                            |
+| `lib/`          | Constantes do site e `cn`                                                    |
 
 `instrumentation.ts` abre o banco e, com `BOT_ENABLED=true`, inicia o bot.
+
+## Interface
+
+- A linguagem visual segue a da Brevo (cores, raios, sombras, espaçamento, hover e foco). Não use
+  logo, nome, imagens nem fontes dela. Fontes: Inter e Bricolage Grotesque.
+- Tokens ficam em `app/globals.css`. Não escreva cor ou sombra solta no componente.
+- Os componentes são nossos, um arquivo por família em `components/ui`, com `data-slot`, variantes
+  em objeto, `className` por último com `cn`. O Radix entra só como comportamento, sem estilo.
+- Todo componente ou variante nova aparece em `/componentes` (noindex).
+- Ícones: `@solar-icons/react`, `linear` em controles e `bold-duotone` em navegação e destaques.
+  Logos de marca vêm do [SVGL](https://svgl.app). **Não use `lucide-react`.**
+- Largura de página: classe `container-page`. Altura do cabeçalho: `h-header` / `scroll-mt-header`.
+- Sombra nova em `@theme` também entra na lista do `lib/cn.ts`, senão o `cn` não a sobrepõe.
 
 ## Fluxo de uma mensagem
 
@@ -62,5 +74,5 @@ Falta testar: conversa completa pelo WhatsApp com o código atual, alerta semana
 Render (Linux).
 
 Pendências: importar inscritos do banco antigo (Postgres), se existirem; decidir se vagas do
-Himalayas podem ir por WhatsApp (os termos não dizem); ícones novos, que o dono vai enviar como
-referência; a foto `public/images/phone.png` ainda mostra a conversa do bot antigo.
+Himalayas podem ir por WhatsApp (os termos não dizem); ícone definitivo da marca, se o dono enviar
+referências (o atual foi gerado pelo Codex).

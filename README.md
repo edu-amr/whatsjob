@@ -1,5 +1,5 @@
 <div align="center">
-  <img alt="WhatsJob" src="public/brand/logo.png" width="100" height="100">
+  <img alt="WhatsJob" src="public/brand/mark.png" width="100" height="100">
   <h3>Vagas de TI direto no seu WhatsApp</h3>
   <p><a href="https://whatsjob.com.br">whatsjob.com.br</a></p>
 </div>
@@ -17,8 +17,10 @@ Responda **quero** para receber as vagas novas toda segunda e **parar** para sai
 
 ## Stack
 
-Next.js 16, SQLite com Drizzle, Baileys, Vercel AI SDK com Gemini, Tailwind 4 e Radix. Site e bot
-rodam no mesmo processo. Não precisa de Docker.
+Next.js 16, SQLite com Drizzle, Baileys, Vercel AI SDK com Gemini, Tailwind 4 e uma biblioteca de
+componentes própria (comportamento do Radix, ícones [Solar](https://solar-icons.dev), CC BY 4.0).
+Site e bot rodam no mesmo processo. Não precisa de Docker. Os componentes podem ser vistos em
+`/componentes`.
 
 ## Rodando localmente
 

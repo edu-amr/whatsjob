@@ -39,3 +39,9 @@ Nunca faça commit da pasta `storage/`: ela guarda a sessão do WhatsApp e dados
 - Código e identificadores em inglês; textos para o usuário em português.
 - Sem comentários desnecessários: prefira nomes claros e funções pequenas.
 - Antes de adicionar uma dependência, veja se dá para resolver sem ela.
+
+## Interface
+
+Use os componentes de `components/ui` e os tokens de `app/globals.css`. Uma peça parecida com outra
+vira variante dela. Mostre o que criar em `/componentes` e confira em 1280 e 390 px, incluindo hover
+e foco por teclado. Ícones são do `@solar-icons/react`.
