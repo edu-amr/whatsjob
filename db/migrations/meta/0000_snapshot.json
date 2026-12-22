@@ -36,12 +36,8 @@
           "name": "deliveries_subscriber_id_subscribers_id_fk",
           "tableFrom": "deliveries",
           "tableTo": "subscribers",
-          "columnsFrom": [
-            "subscriber_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["subscriber_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -49,22 +45,15 @@
           "name": "deliveries_job_id_jobs_id_fk",
           "tableFrom": "deliveries",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
         "deliveries_subscriber_id_job_id_pk": {
-          "columns": [
-            "subscriber_id",
-            "job_id"
-          ],
+          "columns": ["subscriber_id", "job_id"],
           "name": "deliveries_subscriber_id_job_id_pk"
         }
       },
@@ -163,16 +152,12 @@
       "indexes": {
         "jobs_slug_unique": {
           "name": "jobs_slug_unique",
-          "columns": [
-            "slug"
-          ],
+          "columns": ["slug"],
           "isUnique": true
         },
         "jobs_url_unique": {
           "name": "jobs_url_unique",
-          "columns": [
-            "url"
-          ],
+          "columns": ["url"],
           "isUnique": true
         }
       },
@@ -246,16 +231,12 @@
       "indexes": {
         "subscribers_chat_id_unique": {
           "name": "subscribers_chat_id_unique",
-          "columns": [
-            "chat_id"
-          ],
+          "columns": ["chat_id"],
           "isUnique": true
         },
         "subscribers_phone_unique": {
           "name": "subscribers_phone_unique",
-          "columns": [
-            "phone"
-          ],
+          "columns": ["phone"],
           "isUnique": true
         }
       },
