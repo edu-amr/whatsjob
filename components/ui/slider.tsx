@@ -14,7 +14,7 @@ export function Slider({
     <SliderPrimitive.Root
       data-slot="slider"
       className={cn(
-        "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50",
+        "relative flex h-6 w-full shrink-0 touch-none items-center select-none data-[disabled]:opacity-50",
         className,
       )}
       {...props}

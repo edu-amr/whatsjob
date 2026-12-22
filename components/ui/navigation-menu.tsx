@@ -64,7 +64,7 @@ export function NavigationMenuContent({
     <NavPrimitive.Content
       className={cn(
         POPOVER_SURFACE,
-        "absolute top-full left-0 mt-3 w-max rounded-3xl p-3",
+        "absolute top-full left-0 mt-3 w-max rounded-3xl p-3 [&_a]:py-2.5",
         className,
       )}
       {...props}

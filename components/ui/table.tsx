@@ -2,11 +2,16 @@ import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/cn";
 
-export function Table({ className, ...props }: ComponentProps<"table">) {
+type TableProps = ComponentProps<"table"> & { containerClassName?: string };
+
+export function Table({ className, containerClassName, ...props }: TableProps) {
   return (
     <div
       data-slot="table-container"
-      className="w-full overflow-x-auto rounded-2xl border-y-[1.5px] border-forest"
+      className={cn(
+        "w-full overflow-x-auto rounded-2xl border border-line-soft bg-white",
+        containerClassName,
+      )}
     >
       <table
         data-slot="table"
@@ -17,8 +22,8 @@ export function Table({ className, ...props }: ComponentProps<"table">) {
   );
 }
 
-export function TableHeader(props: ComponentProps<"thead">) {
-  return <thead data-slot="table-header" {...props} />;
+export function TableHeader({ className, ...props }: ComponentProps<"thead">) {
+  return <thead data-slot="table-header" className={cn("bg-mint-faint", className)} {...props} />;
 }
 
 export function TableBody(props: ComponentProps<"tbody">) {
@@ -29,7 +34,7 @@ export function TableRow({ className, ...props }: ComponentProps<"tr">) {
   return (
     <tr
       data-slot="table-row"
-      className={cn("border-b-[1.5px] border-forest transition-colors last:border-0", className)}
+      className={cn("border-b border-line-soft transition-colors last:border-0", className)}
       {...props}
     />
   );
@@ -39,18 +44,15 @@ export function TableHead({ className, ...props }: ComponentProps<"th">) {
   return (
     <th
       data-slot="table-head"
-      className={cn("px-6 py-4 font-semibold text-forest", className)}
+      className={cn(
+        "px-5 py-3 text-xs font-semibold tracking-wide whitespace-nowrap text-ink-muted uppercase",
+        className,
+      )}
       {...props}
     />
   );
 }
 
 export function TableCell({ className, ...props }: ComponentProps<"td">) {
-  return (
-    <td
-      data-slot="table-cell"
-      className={cn("border-forest px-5 py-4 not-first:border-l-[1.5px]", className)}
-      {...props}
-    />
-  );
+  return <td data-slot="table-cell" className={cn("px-5 py-4", className)} {...props} />;
 }
