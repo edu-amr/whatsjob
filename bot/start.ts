@@ -1,11 +1,19 @@
 import type { WASocket } from "baileys";
 import { Cron } from "croner";
 
-import { getDatabase } from "@/db/client";
+import { type AppDatabase, getDatabase } from "@/db/client";
+import { listJobs } from "@/jobs/queries";
 import { refreshJobs } from "@/jobs/refresh";
 
 import { sendAlerts } from "./alerts";
 import { connectWhatsApp } from "./whatsapp";
+
+const RETRY_MS = 10 * 60_000;
+
+async function collectFirstJobs(database: AppDatabase) {
+  await refreshJobs(database);
+  if (listJobs(database).length === 0) setTimeout(() => collectFirstJobs(database), RETRY_MS);
+}
 
 const state = globalThis as typeof globalThis & { botStarted?: boolean };
 
@@ -22,6 +30,6 @@ export async function startBot() {
     if (socket) await sendAlerts(database, socket);
   });
 
-  void refreshJobs(database).catch((error) => console.error("Erro ao coletar vagas:", error));
+  void collectFirstJobs(database).catch((error) => console.error("Erro ao coletar vagas:", error));
   await connectWhatsApp((current) => (socket = current));
 }
