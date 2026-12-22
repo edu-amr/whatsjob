@@ -6,6 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Reveal } from "@/components/ui/reveal";
 
 const QUESTIONS = [
   {
@@ -29,23 +30,25 @@ const QUESTIONS = [
 
 export function Questions() {
   return (
-    <section id="perguntas" className="mx-auto w-full max-w-[56rem] scroll-mt-header px-6 py-20">
-      <h2 className="text-center text-3xl">Perguntas frequentes</h2>
-      <Accordion type="single" collapsible className="mt-10">
-        {QUESTIONS.map((item) => (
-          <AccordionItem key={item.question} value={item.question}>
-            <AccordionTrigger>{item.question}</AccordionTrigger>
-            <AccordionContent>{item.answer}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
-      <p className="mt-6 text-center text-sm">
-        Quer saber o que guardamos?{" "}
-        <Link href="/privacidade" className="text-forest underline underline-offset-4">
-          Leia a política de privacidade
-        </Link>
-        .
-      </p>
+    <section id="perguntas" className="scroll-mt-header bg-cream py-20">
+      <Reveal className="container-page max-w-3xl">
+        <h2 className="text-center text-4xl sm:text-5xl">Perguntas frequentes</h2>
+        <p className="mt-4 text-center text-ink-muted">
+          Quer saber o que guardamos?{" "}
+          <Link href="/privacidade" className="text-forest underline underline-offset-4">
+            Leia a política de privacidade
+          </Link>
+          .
+        </p>
+        <Accordion type="single" collapsible className="mt-10">
+          {QUESTIONS.map((item) => (
+            <AccordionItem key={item.question} value={item.question}>
+              <AccordionTrigger>{item.question}</AccordionTrigger>
+              <AccordionContent>{item.answer}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </Reveal>
     </section>
   );
 }
