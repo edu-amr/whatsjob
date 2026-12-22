@@ -1,1 +1,29 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #1d3531;
+  --color-lime: #ccec60;
+  --font-sans: var(--font-epilogue), sans-serif;
+  --animate-ring: ring 1.2s cubic-bezier(0.8, 0, 0, 1) infinite;
+  --animate-slide-in: slide-in 0.5s ease-in-out;
+
+  @keyframes ring {
+    0% {
+      box-shadow: 0 0 0 0 rgb(193 244 246 / 0.7);
+    }
+    100% {
+      box-shadow: 0 0 0 15px rgb(152 225 103 / 0);
+    }
+  }
+
+  @keyframes slide-in {
+    from {
+      translate: 100%;
+    }
+  }
+}
+
+::selection {
+  background: var(--color-ink);
+  color: white;
+}

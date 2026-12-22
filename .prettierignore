@@ -1,7 +1,7 @@
 .next
 node_modules
 public
-drizzle
+db/migrations
 storage
 package-lock.json
 next-env.d.ts
