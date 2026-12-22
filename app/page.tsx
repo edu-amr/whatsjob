@@ -4,12 +4,11 @@ import { getDatabase } from "@/db/client";
 import { listJobs } from "@/jobs/queries";
 import { GITHUB_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
-import { Areas } from "./_components/areas";
 import { CallToAction } from "./_components/call-to-action";
 import { Hero } from "./_components/hero";
 import { HowItWorks } from "./_components/how-it-works";
+import { People } from "./_components/people";
 import { Questions } from "./_components/questions";
-import { TechMarquee } from "./_components/tech-marquee";
 
 export const dynamic = "force-dynamic";
 
@@ -35,9 +34,8 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Hero />
-      <TechMarquee />
-      <Areas jobs={jobs} />
       <HowItWorks />
+      <People jobs={jobs} />
       <Questions />
       <CallToAction />
     </main>

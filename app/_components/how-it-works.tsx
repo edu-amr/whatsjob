@@ -14,9 +14,19 @@ const STEPS = [
     description: "“Vaga de react júnior remota” já basta. Sem menus numerados.",
   },
   {
+    image: "apply",
+    title: "Candidate-se na fonte",
+    description: "Cada vaga mostra de onde veio e leva direto ao anúncio original.",
+  },
+  {
     image: "alert",
     title: "Receba as novas toda segunda",
-    description: "Se quiser, o bot avisa só o que você ainda não viu. Envie “parar” para sair.",
+    description: "Se quiser, o bot avisa só o que você ainda não viu.",
+  },
+  {
+    image: "leave",
+    title: "Saia quando quiser",
+    description: "Envie “parar” na conversa e seus dados de inscrição são apagados.",
   },
   {
     image: "code",
@@ -41,13 +51,13 @@ export function HowItWorks() {
       {STEPS.map((step) => (
         <li
           key={step.image}
-          className="w-[85vw] shrink-0 snap-center sm:w-[max(24rem,min(46.875rem,calc(100dvh-7.5rem)))]"
+          className="w-[min(78vw,20rem)] shrink-0 snap-center sm:w-[clamp(20rem,calc(100dvh-18.75rem),35.625rem)]"
         >
           <MediaCard
             image={`/images/scenes/${step.image}.jpg`}
             title={step.title}
             description={step.description}
-            className="aspect-auto h-[min(38.375rem,calc(100dvh-7rem))] min-h-96 sm:h-[min(56.25rem,calc(100dvh-7rem))]"
+            className="aspect-auto h-[clamp(24rem,calc(100dvh-18rem),27rem)] sm:h-[clamp(24rem,calc(100dvh-18.25rem),45rem)]"
           >
             {step.image === "code" && (
               <a
