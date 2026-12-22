@@ -5,3 +5,4 @@ db/migrations
 storage
 package-lock.json
 next-env.d.ts
+storybook-static

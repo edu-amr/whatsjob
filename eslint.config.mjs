@@ -25,7 +25,7 @@ const eslintConfig = defineConfig([
       "prefer-const": "error",
     },
   },
-  globalIgnores([".next/**", "next-env.d.ts", "public/**"]),
+  globalIgnores([".next/**", "next-env.d.ts", "public/**", "storybook-static/**"]),
 ]);
 
 export default eslintConfig;

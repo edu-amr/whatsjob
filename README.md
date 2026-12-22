@@ -52,6 +52,11 @@ O site abre em `http://localhost:3000`. O bot fica desligado até você ligar.
 | `npm run build`       | Build de produção                    |
 | `npm run db:generate` | Gera a migração após mudar o esquema |
 
+## Componentes
+
+`npm run storybook` abre o Storybook em `http://localhost:6006`, com os controles de cada
+componente. As stories ficam em `stories/`.
+
 ## Deploy no Render
 
 O `render.yaml` cria um serviço web com disco. Disco exige plano pago (cerca de US$ 7,25 por mês).
