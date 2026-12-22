@@ -30,6 +30,7 @@ export async function connectWhatsApp(onSocket: (socket: WASocket | null) => voi
     auth: state,
     logger: pino({ level: "warn" }),
     markOnlineOnConnect: false,
+    shouldIgnoreJid: (jid) => /@(g\.us|broadcast|newsletter)$/.test(jid),
   });
 
   socket.ev.on("creds.update", saveCreds);
