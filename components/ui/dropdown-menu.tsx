@@ -88,7 +88,7 @@ export function DropdownMenuSubTrigger({
 }: ComponentProps<typeof MenuPrimitive.SubTrigger>) {
   return (
     <MenuPrimitive.SubTrigger
-      className={cn(MENU_ITEM, "justify-between data-[state=open]:bg-iris-soft", className)}
+      className={cn(MENU_ITEM, "justify-between data-[state=open]:bg-accent-soft", className)}
       {...props}
     >
       {children}

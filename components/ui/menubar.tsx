@@ -29,7 +29,7 @@ export function MenubarTrigger({
   return (
     <MenubarPrimitive.Trigger
       className={cn(
-        "cursor-pointer rounded-xl px-3 py-1 text-sm font-medium transition-colors duration-200 outline-none select-none data-[highlighted]:bg-iris-soft data-[state=open]:bg-iris-soft",
+        "cursor-pointer rounded-xl px-3 py-1 text-sm font-medium transition-colors duration-200 outline-none select-none data-[highlighted]:bg-accent-soft data-[state=open]:bg-accent-soft",
         className,
       )}
       {...props}

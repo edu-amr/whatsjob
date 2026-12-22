@@ -6,12 +6,12 @@ const VARIANTS = {
   mint: "bg-mint text-ink",
   soft: "bg-mint-soft text-ink",
   forest: "bg-forest text-white",
-  iris: "bg-iris-strong text-white",
-  lavender: "bg-iris-soft text-ink",
+  accent: "bg-accent-strong text-white",
+  pale: "bg-accent-soft text-ink",
   dark: "bg-ink text-white",
   outline: "bg-white text-ink ring-1 ring-line ring-inset",
   highlight:
-    "bg-linear-to-r from-sky-faint to-iris-faint text-ink ring-1 ring-iris-soft ring-inset",
+    "bg-linear-to-r from-sky-faint to-accent-faint text-ink ring-1 ring-accent-soft ring-inset",
   danger: "bg-danger-soft text-danger",
 };
 

@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { POPOVER_SURFACE } from "./surface";
 
 const LINK =
-  "flex cursor-pointer items-center gap-1 rounded-xl px-3 py-1 font-medium transition-colors duration-200 focus-ring hover:bg-iris-soft data-[state=open]:bg-iris-soft";
+  "flex cursor-pointer items-center gap-1 rounded-xl px-3 py-1 font-medium transition-colors duration-200 focus-ring hover:bg-accent-soft data-[state=open]:bg-accent-soft";
 
 export const NavigationMenuItem = NavPrimitive.Item;
 

@@ -12,8 +12,8 @@ const GLOSSY = "shadow-glossy active:shadow-pressed disabled:shadow-none";
 
 const VARIANTS = {
   primary: `${GLOSSY} border-ink bg-ink text-white`,
-  brand: `${GLOSSY} border-forest bg-forest text-white`,
-  mint: `${GLOSSY} border-mint bg-mint text-forest-dark`,
+  brand: `${GLOSSY} border-button-brand bg-button-brand text-white`,
+  mint: `${GLOSSY} border-button-mint bg-button-mint text-button-mint-ink`,
   danger: `${GLOSSY} border-danger bg-danger text-white`,
   secondary:
     "border-ink text-ink shadow-xs hover:bg-mint-faint hover:shadow-[0_0_0_1px_var(--color-ink),0_2px_4px_0_rgb(27_27_27/0.1),0_4px_8px_0_rgb(27_27_27/0.14)]",

@@ -12,7 +12,7 @@ import { GithubIcon, WhatsappIcon } from "./brand-icons";
 import { NAV_LINKS } from "./nav-links";
 
 const ITEM =
-  "flex items-center gap-3 rounded-xl px-3 py-3 font-medium transition-colors focus-ring hover:bg-iris-soft";
+  "flex items-center gap-3 rounded-xl px-3 py-3 font-medium transition-colors focus-ring hover:bg-accent-soft";
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);

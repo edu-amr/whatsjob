@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Actions } from "./_components/actions";
 import { DataDisplay } from "./_components/data-display";
 import { Forms } from "./_components/forms";
+import { Motion } from "./_components/motion";
 import { Navigation } from "./_components/navigation";
 import { Overlays } from "./_components/overlays";
 
@@ -23,6 +24,7 @@ export default function ComponentsPage() {
         <Overlays />
         <Navigation />
         <DataDisplay />
+        <Motion />
       </div>
     </main>
   );

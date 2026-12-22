@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#004227",
+    theme_color: "#103928",
     icons: [{ src: "/brand/mark.png", sizes: "512x512", type: "image/png" }],
   };
 }

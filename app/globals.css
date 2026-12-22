@@ -8,23 +8,28 @@
   --color-line: #d9d9d9;
   --color-line-soft: #f0f0f0;
 
-  --color-mint: #c0ffa5;
-  --color-mint-soft: #e8fedf;
-  --color-mint-faint: #f9fff6;
+  --color-mint: #d8f4cc;
+  --color-mint-soft: #e6ffda;
+  --color-mint-faint: #f4fdef;
 
-  --color-forest: #006a43;
-  --color-forest-dark: #004227;
-  --color-forest-soft: #d8efe8;
+  --color-leaf: #25d366;
+  --color-forest: #17603f;
+  --color-forest-dark: #103928;
+  --color-forest-soft: #d8f4cc;
 
-  --color-iris: #8b83e7;
-  --color-iris-strong: #6358de;
-  --color-iris-soft: #dbd9f7;
-  --color-iris-faint: #efeefc;
+  --color-accent: #25d366;
+  --color-accent-strong: #128c7e;
+  --color-accent-soft: #d8f4cc;
+  --color-accent-faint: #f4fdef;
+
+  --color-button-brand: #006a43;
+  --color-button-mint: #c0ffa5;
+  --color-button-mint-ink: #004227;
 
   --color-sky: #bddfff;
   --color-sky-faint: #e6f3ff;
-  --color-cream: #fffdf6;
-  --color-cream-strong: #fffaeb;
+  --color-cream: #fcf5eb;
+  --color-cream-strong: #f1e9de;
 
   --color-danger: #cf1a3b;
   --color-danger-soft: #ffecee;
@@ -43,8 +48,14 @@
     inset -1px -3px 8px 0 rgb(27 27 27 / 0.25), inset 1px 3px 8px 0 rgb(27 27 27 / 0.25),
     0 4px 8px -2px rgb(27 27 27 / 0.14), 0 2px 4px -2px rgb(27 27 27 / 0.1);
   --shadow-popover: 0 10px 16px -4px rgb(27 27 27 / 0.1), 0 4px 6px -2px rgb(27 27 27 / 0.04);
+  --shadow-sticker: 0 1cqw 0 -0.2cqw rgb(27 27 27 / 0.28);
+  --shadow-vignette: inset 0 0 60px rgb(16 57 40 / 0.45);
   --shadow-menu: 0 4px 10px 0 rgb(0 0 0 / 0.25);
 
+  --animate-rise: rise 800ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-ring: ring 900ms ease-in-out;
+  --animate-marquee: marquee 40s linear infinite;
   --animate-fade-in: fade-in 200ms ease-in-out;
   --animate-fade-out: fade-out 150ms ease-in forwards;
   --animate-pop-in: pop-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -57,6 +68,36 @@
   --animate-shimmer: shimmer 1s linear infinite;
   --animate-spin-arc: spin 1.3s cubic-bezier(0.46, 0.35, 0.39, 0.85) infinite;
 
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+  @keyframes float {
+    50% {
+      translate: 0 -0.75rem;
+    }
+  }
+  @keyframes ring {
+    20% {
+      rotate: 18deg;
+    }
+    40% {
+      rotate: -14deg;
+    }
+    60% {
+      rotate: 9deg;
+    }
+    80% {
+      rotate: -5deg;
+    }
+  }
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
   @keyframes fade-in {
     from {
       opacity: 0;
@@ -133,7 +174,7 @@
   outline: none;
 
   &:focus-visible {
-    outline: 2px solid var(--color-iris);
+    outline: 2px solid var(--color-accent-strong);
     outline-offset: 2px;
   }
 }
