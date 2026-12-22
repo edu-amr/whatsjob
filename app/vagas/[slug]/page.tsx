@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Badge } from "@/components/ui/badge";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { getDatabase } from "@/db/client";
 import { formatDetails, SOURCE_LABELS } from "@/jobs/format";
@@ -28,20 +38,38 @@ export default async function JobPage({ params }: JobPageProps) {
   const posting = createJobPosting(job);
 
   return (
-    <main className="w-full max-w-2xl flex-1 py-8">
+    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
       {posting && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(posting).replace(/</g, "\\u003c") }}
         />
       )}
-      <h1 className="text-3xl font-semibold text-balance">{job.title}</h1>
-      <p className="mt-2 text-ink/70">{formatDetails(job)}</p>
-      <Button asChild tone="accent" className="mt-6">
-        <a href={job.url} target="_blank" rel="noreferrer">
-          Candidatar-se via {SOURCE_LABELS[job.source]}
-        </a>
-      </Button>
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/vagas">Vagas</Link>
+            </BreadcrumbLink>
+            <BreadcrumbSeparator />
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbPage>{job.title}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+      <h1 className="mt-6 text-4xl text-balance wrap-break-word text-forest-dark">{job.title}</h1>
+      <p className="mt-3 text-ink-muted">{formatDetails(job)}</p>
+      <Badge variant="soft" className="mt-4">
+        via {SOURCE_LABELS[job.source]}
+      </Badge>
+      <div className="mt-6">
+        <Button asChild>
+          <a href={job.url} target="_blank" rel="noreferrer">
+            Candidatar-se
+          </a>
+        </Button>
+      </div>
       {job.description && (
         <p className="mt-8 wrap-break-word whitespace-pre-line">{job.description}</p>
       )}

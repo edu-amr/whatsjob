@@ -1,54 +1,56 @@
-import { BotMessageSquare } from "lucide-react";
 import Link from "next/link";
 
-import { FEEDBACK_URL, GITHUB_URL, POST_JOB_URL, SITE_NAME } from "@/lib/site";
+import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+} from "@/components/ui/navigation-menu";
+import { GITHUB_URL, WHATSAPP_URL } from "@/lib/site";
 
-import { GithubIcon } from "./link-icons";
+import { GithubIcon, WhatsappIcon } from "./brand-icons";
+import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
-
-const PILL =
-  "rounded-full border border-black transition-all duration-500 hover:bg-[#CCEC6029] flex items-center";
+import { NAV_LINKS } from "./nav-links";
 
 export function SiteHeader() {
   return (
-    <header className="py-5">
-      <nav className="flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 text-xl font-semibold text-black">
-          <span className="rounded-full border border-[#CCEC6029] bg-ink p-2 text-lime">
-            <BotMessageSquare size={28} aria-hidden />
-          </span>
-          {SITE_NAME}
-        </Link>
-        <MobileMenu />
-        <ul className="hidden items-center gap-6 font-medium text-black md:flex">
-          <li>
-            <Link href="/vagas" className={`${PILL} px-4 py-1`}>
-              Vagas
-            </Link>
-          </li>
-          <li>
-            <a href={FEEDBACK_URL} target="_blank" rel="noreferrer" className={`${PILL} px-4 py-1`}>
-              Feedback
-            </a>
-          </li>
-          <li>
-            <a href={POST_JOB_URL} target="_blank" rel="noreferrer" className={`${PILL} px-4 py-1`}>
-              Postar uma vaga
-            </a>
-          </li>
-          <li>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className={`${PILL} p-2`}
-            >
+    <header className="sticky top-0 z-30 container-page h-header pt-4">
+      <div className="flex items-center gap-4 rounded-[1.25rem] border border-line bg-white py-3 pr-3 pl-4">
+        <Logo />
+        <NavigationMenu aria-label="Principal" className="hidden lg:block">
+          <NavigationMenuList>
+            {NAV_LINKS.map((link) => (
+              <NavigationMenuItem key={link.href}>
+                <NavigationMenuLink asChild className="text-sm">
+                  {link.external ? (
+                    <a href={link.href} target="_blank" rel="noreferrer">
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link href={link.href}>{link.label}</Link>
+                  )}
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            ))}
+          </NavigationMenuList>
+        </NavigationMenu>
+        <div className="ml-auto flex items-center gap-3">
+          <Button asChild variant="ghost" size="icon-sm" className="hidden sm:inline-flex">
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub">
               <GithubIcon />
             </a>
-          </li>
-        </ul>
-      </nav>
+          </Button>
+          <Button asChild size="sm" className="hidden sm:inline-flex">
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+              <WhatsappIcon width={16} height={16} />
+              Receber vagas
+            </a>
+          </Button>
+          <MobileMenu />
+        </div>
+      </div>
     </header>
   );
 }

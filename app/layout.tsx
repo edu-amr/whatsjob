@@ -1,14 +1,16 @@
 import "./globals.css";
 
 import type { Metadata } from "next";
-import { Epilogue } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 import { Analytics } from "./_components/analytics";
+import { SiteFooter } from "./_components/site-footer";
 import { SiteHeader } from "./_components/site-header";
 
-const epilogue = Epilogue({ subsets: ["latin"], variable: "--font-epilogue" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display-face" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -18,17 +20,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: SITE_NAME,
-    images: [{ url: "/og/home.png", width: 1200, height: 630, alt: SITE_TITLE }],
+    images: [{ url: "/og/home.jpg", width: 1200, height: 630, alt: SITE_TITLE }],
   },
-  twitter: { card: "summary_large_image", images: ["/og/home.png"] },
+  twitter: { card: "summary_large_image", images: ["/og/home.jpg"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={epilogue.variable}>
-      <body className="mx-auto flex min-h-dvh max-w-[86rem] flex-col bg-slate-50 px-5 font-sans text-ink">
+    <html
+      lang="pt-BR"
+      className={`${inter.variable} ${display.variable} motion-safe:scroll-smooth`}
+      data-scroll-behavior="smooth"
+    >
+      <body className="flex min-h-dvh flex-col font-sans">
         <SiteHeader />
         {children}
+        <SiteFooter />
         <Analytics />
       </body>
     </html>

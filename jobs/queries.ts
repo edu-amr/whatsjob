@@ -6,8 +6,10 @@ import { jobs } from "@/db/schema";
 import { matchesFilters } from "./classify";
 import type { JobFilters, NewJob } from "./types";
 
-export function listJobs(database: AppDatabase) {
-  return database.select().from(jobs).orderBy(desc(jobs.publishedAt)).all();
+export function listJobs(database: AppDatabase, limit?: number) {
+  const query = database.select().from(jobs).orderBy(desc(jobs.publishedAt)).$dynamic();
+
+  return (limit ? query.limit(limit) : query).all();
 }
 
 export function findJob(database: AppDatabase, slug: string) {

@@ -1,29 +1,168 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #1d3531;
-  --color-lime: #ccec60;
-  --font-sans: var(--font-epilogue), sans-serif;
-  --animate-ring: ring 1.2s cubic-bezier(0.8, 0, 0, 1) infinite;
-  --animate-slide-in: slide-in 0.5s ease-in-out;
+  --color-ink: #1b1b1b;
+  --color-ink-secondary: #474747;
+  --color-ink-muted: #696969;
+  --color-line-strong: #858585;
+  --color-line: #d9d9d9;
+  --color-line-soft: #f0f0f0;
 
-  @keyframes ring {
-    0% {
-      box-shadow: 0 0 0 0 rgb(193 244 246 / 0.7);
-    }
-    100% {
-      box-shadow: 0 0 0 15px rgb(152 225 103 / 0);
+  --color-mint: #c0ffa5;
+  --color-mint-soft: #e8fedf;
+  --color-mint-faint: #f9fff6;
+
+  --color-forest: #006a43;
+  --color-forest-dark: #004227;
+  --color-forest-soft: #d8efe8;
+
+  --color-iris: #8b83e7;
+  --color-iris-strong: #6358de;
+  --color-iris-soft: #dbd9f7;
+  --color-iris-faint: #efeefc;
+
+  --color-sky: #bddfff;
+  --color-sky-faint: #e6f3ff;
+  --color-cream: #fffdf6;
+  --color-cream-strong: #fffaeb;
+
+  --color-danger: #cf1a3b;
+  --color-danger-soft: #ffecee;
+
+  --spacing-header: 6rem;
+
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-display: var(--font-display-face), Verdana, sans-serif;
+
+  --shadow-xs: 0 1px 2px 0 rgb(27 27 27 / 0.08);
+  --shadow-raised: 0 2px 4px -2px rgb(27 27 27 / 0.1), 0 4px 8px -2px rgb(27 27 27 / 0.14);
+  --shadow-glossy:
+    inset -1px -3px 7.8px 0 rgb(27 27 27 / 0.25), inset 1px 3px 8px 0 rgb(255 255 255 / 0.2),
+    0 4px 8px -2px rgb(27 27 27 / 0.14), 0 2px 4px -2px rgb(27 27 27 / 0.1);
+  --shadow-pressed:
+    inset -1px -3px 8px 0 rgb(27 27 27 / 0.25), inset 1px 3px 8px 0 rgb(27 27 27 / 0.25),
+    0 4px 8px -2px rgb(27 27 27 / 0.14), 0 2px 4px -2px rgb(27 27 27 / 0.1);
+  --shadow-popover: 0 10px 16px -4px rgb(27 27 27 / 0.1), 0 4px 6px -2px rgb(27 27 27 / 0.04);
+  --shadow-menu: 0 4px 10px 0 rgb(0 0 0 / 0.25);
+
+  --animate-fade-in: fade-in 200ms ease-in-out;
+  --animate-fade-out: fade-out 150ms ease-in forwards;
+  --animate-pop-in: pop-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pop-out: pop-out 150ms ease-in forwards;
+  --animate-dialog-in: dialog-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-sheet-in: sheet-in 500ms cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-sheet-out: sheet-out 250ms ease-in forwards;
+  --animate-expand: expand 500ms cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-shrink: shrink 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-shimmer: shimmer 1s linear infinite;
+  --animate-spin-arc: spin 1.3s cubic-bezier(0.46, 0.35, 0.39, 0.85) infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
     }
   }
-
-  @keyframes slide-in {
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes pop-in {
     from {
-      translate: 100%;
+      opacity: 0;
+      scale: 0.97;
+      translate: 0 -0.5rem;
+    }
+  }
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      translate: var(--sheet-from, 100% 0);
+    }
+  }
+  @keyframes sheet-out {
+    to {
+      translate: var(--sheet-from, 100% 0);
+    }
+  }
+  @keyframes expand {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height, var(--radix-collapsible-content-height));
+    }
+  }
+  @keyframes shrink {
+    from {
+      height: var(--radix-accordion-content-height, var(--radix-collapsible-content-height));
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
     }
   }
 }
 
-::selection {
-  background: var(--color-ink);
-  color: white;
+@utility container-page {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@utility focus-ring {
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-iris);
+    outline-offset: 2px;
+  }
+}
+
+@layer base {
+  body {
+    background: white;
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-forest-dark);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
 }

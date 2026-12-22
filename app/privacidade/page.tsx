@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="w-full max-w-2xl flex-1 space-y-4 py-8">
-      <h1 className="text-3xl font-semibold">Privacidade</h1>
+    <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 px-6 py-12">
+      <h1 className="text-4xl text-forest-dark">Privacidade</h1>
       <p>
         Quem pede alertas de vagas tem guardados o identificador da conversa, o número de telefone,
         o nome exibido no WhatsApp e o perfil de vaga escolhido.
