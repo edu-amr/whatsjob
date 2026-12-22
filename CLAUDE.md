@@ -32,8 +32,12 @@ Leia também o `AGENTS.md`: o Next 16 tem guias em `node_modules/next/dist/docs/
 
 ## Interface
 
-- A linguagem visual segue a da Brevo (cores, raios, sombras, espaçamento, hover e foco). Não use
-  logo, nome, imagens nem fontes dela. Fontes: Inter e Bricolage Grotesque.
+- Raios, sombras, espaçamento, hover, foco e botões seguem a linguagem da Brevo. A paleta é a do
+  WhatsApp Business (creme, verde claro, verde escuro e `leaf`); os botões têm tokens próprios
+  (`button-*`). Não use logo, nome, imagens nem fontes de terceiros. Fontes: Inter e Bricolage
+  Grotesque.
+- Chat simulado existe só no celular do hero. Não crie outras conversas falsas na página.
+- A home tem estrutura própria; não copie a sequência de seções de outros sites.
 - Tokens ficam em `app/globals.css`. Não escreva cor ou sombra solta no componente.
 - Os componentes são nossos, um arquivo por família em `components/ui`, com `data-slot`, variantes
   em objeto, `className` por último com `cn`. O Radix entra só como comportamento, sem estilo.
