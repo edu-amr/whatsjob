@@ -1,31 +1,74 @@
 <div align="center">
-  <img alt="WhatsJob" src="public/images/logo.png" width="100" height="100">
+  <img alt="WhatsJob" src="public/brand/logo.png" width="100" height="100">
   <h3>Vagas de TI direto no seu WhatsApp</h3>
+  <p><a href="https://whatsjob.com.br">whatsjob.com.br</a></p>
 </div>
 
-Plataforma open source em [whatsjob.com.br](https://whatsjob.com.br). A versão 2 está sendo
-reconstruída com Next.js, SQLite e Baileys.
+Bot open source que conversa com você, encontra vagas de TI e avisa quando aparecem novas. Junto
+vem um site com as vagas.
+
+## Como usar
+
+Mande uma mensagem como você falaria com uma pessoa:
+
+> oi, procuro vaga de react júnior remota
+
+Responda **quero** para receber as vagas novas toda segunda e **parar** para sair.
+
+## Stack
+
+Next.js 16, SQLite com Drizzle, Baileys, Vercel AI SDK com Gemini, Tailwind 4 e Radix. Site e bot
+rodam no mesmo processo. Não precisa de Docker.
 
 ## Rodando localmente
 
-Requer Node 24. Não precisa de Docker nem de servidor de banco.
+Requer Node 24.
 
 ```bash
 npm install
-cp .env.example .env
+cp .env.example .env.local
 npm run dev
 ```
+
+O site abre em `http://localhost:3000`. O bot fica desligado até você ligar.
+
+| Variável                       | Para que serve                                                                                       |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `BOT_ENABLED`                  | `true` liga o bot. O QR aparece no terminal                                                          |
+| `BOT_ALLOWED_PHONES`           | Se preenchida, o bot só responde a esses números                                                     |
+| `ADMIN_PHONE`                  | Número que pode usar `adicionar título \| link`                                                      |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | Chave do [AI Studio](https://aistudio.google.com/apikey). Sem ela, o bot entende só comandos simples |
+| `GITHUB_TOKEN`                 | Opcional. Token sem permissões, evita o limite de 60 acessos por hora                                |
+| `STORAGE_DIR`                  | Onde ficam o banco e a sessão do WhatsApp                                                            |
 
 ## Scripts
 
 | Script                | O que faz                            |
 | --------------------- | ------------------------------------ |
 | `npm run check`       | Tipos, lint, formatação e testes     |
-| `npm run lint:fix`    | Corrige o que o ESLint consegue      |
-| `npm run format`      | Formata com Prettier                 |
+| `npm run build`       | Build de produção                    |
 | `npm run db:generate` | Gera a migração após mudar o esquema |
 
-## Commits
+## Deploy no Render
 
-[Conventional Commits](https://www.conventionalcommits.org), validados no `commit-msg`:
-`feat(bot): responde busca de vagas`.
+O `render.yaml` cria um serviço web com disco. Disco exige plano pago (cerca de US$ 7,25 por mês).
+
+1. No Render, crie um **Blueprint** apontando para o repositório.
+2. Preencha as variáveis pedidas.
+3. Abra os logs e leia o QR com o número do bot.
+
+Sem o disco, o banco e a sessão do WhatsApp se perdem a cada deploy.
+
+## Fontes de vagas
+
+Issues de repositórios brasileiros no GitHub, [Himalayas](https://himalayas.app) e
+[Jobicy](https://jobicy.com), coletadas a cada 6 horas.
+
+## Aviso
+
+O Baileys não é uma API oficial do WhatsApp e o número pode ser banido. Não use o bot para disparo
+em massa.
+
+## Contribuindo
+
+Veja o [CONTRIBUTING.md](CONTRIBUTING.md). Licença [MIT](LICENSE).

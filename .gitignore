@@ -6,4 +6,3 @@
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
-auth_info_baileys

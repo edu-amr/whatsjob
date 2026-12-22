@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: whatsjob
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: storage
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: STORAGE_DIR
+        value: /var/data
+      - key: BOT_ENABLED
+        value: "true"
+      - key: BOT_ALLOWED_PHONES
+        sync: false
+      - key: ADMIN_PHONE
+        sync: false
+      - key: GOOGLE_GENERATIVE_AI_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
