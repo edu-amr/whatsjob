@@ -32,10 +32,14 @@ Leia também o `AGENTS.md`: o Next 16 tem guias em `node_modules/next/dist/docs/
 
 ## Interface
 
-- Raios, sombras, espaçamento, hover, foco e botões seguem a linguagem da Brevo. A paleta é a do
-  WhatsApp Business (creme, verde claro, verde escuro e `leaf`); os botões têm tokens próprios
-  (`button-*`). Não use logo, nome, imagens nem fontes de terceiros. Fontes: Inter e Bricolage
-  Grotesque.
+- Raios, sombras, espaçamento, hover, foco e botões seguem a linguagem da Brevo; os botões têm
+  tokens próprios (`button-*`). A paleta mistura o projeto original, WhatsApp, Bling e Brevo (verde
+  escuro, `leaf`, verde claro, creme e `lilac` de apoio). Não use logo, nome, imagens nem fontes de
+  terceiros. Fontes: Inter e Bricolage Grotesque.
+- Cantos côncavos são a assinatura do layout: `Notch` em fotos e painéis, `Neck` entre pílulas
+  (cabeçalho e `SectionTag`).
+- Ilustrações e ícones de área têm o mesmo estilo pintado; fotos de pessoas são atuais, com fundo
+  nas cores da paleta, e nunca apresentadas como depoimento.
 - Chat simulado existe só no celular do hero. Não crie outras conversas falsas na página.
 - A home tem estrutura própria; não copie a sequência de seções de outros sites.
 - Tokens ficam em `app/globals.css`. Não escreva cor ou sombra solta no componente.
