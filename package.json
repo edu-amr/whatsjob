@@ -6,7 +6,7 @@
   "author": "Eduardo Amaro",
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=24 <25"
   },
   "scripts": {
     "dev": "next dev",
@@ -23,11 +23,22 @@
     "prepare": "husky || true"
   },
   "dependencies": {
-    "better-sqlite3": "^13.2.0",
+    "@ai-sdk/google": "^4.0.148",
+    "ai": "^7.1.17",
+    "baileys": "^7.2.4",
+    "better-sqlite3": "^12.11.1",
+    "clsx": "^2.1.1",
+    "croner": "^11.2.0",
     "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.94.0",
     "next": "^16.5.3",
+    "pino": "^10.4.0",
+    "qrcode": "^1.5.4",
+    "radix-ui": "^1.9.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
@@ -35,6 +46,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^24.19.5",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "drizzle-kit": "^0.31.11",
