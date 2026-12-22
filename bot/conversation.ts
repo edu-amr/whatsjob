@@ -8,6 +8,7 @@ import { createSlug, normalizeText } from "@/jobs/text";
 import type { JobFilters } from "@/jobs/types";
 
 import { type Intent, understand } from "./intent";
+import { isSamePhone } from "./phone";
 import { REPLIES, SHORTCUTS } from "./replies";
 import { type Chat, recordDeliveries, removeSubscriber, saveSubscriber } from "./subscribers";
 
@@ -75,7 +76,8 @@ function reply(database: AppDatabase, chat: Chat, memory: Memory, intent: Intent
 
 export async function answer(database: AppDatabase, chat: Chat, memory: Memory, message: string) {
   const text = normalizeText(message);
-  const isAdmin = Boolean(chat.phone) && chat.phone === process.env.ADMIN_PHONE;
+  const admin = process.env.ADMIN_PHONE;
+  const isAdmin = Boolean(chat.phone && admin) && isSamePhone(chat.phone!, admin!);
 
   if (isAdmin && text.startsWith("adicionar ")) return [addJob(database, message.trim())];
   if (SHORTCUTS[text]) return [SHORTCUTS[text]];

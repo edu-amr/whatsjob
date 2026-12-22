@@ -134,4 +134,11 @@ describe("incoming messages", () => {
     await handleMessage(socket, message("5547111111111@s.whatsapp.net"));
     expect(sendMessage).toHaveBeenCalledTimes(1);
   });
+
+  it("treats a Brazilian number with and without the ninth digit as the same", async () => {
+    vi.stubEnv("BOT_ALLOWED_PHONES", "5547999999999");
+    await handleMessage(socket, message("554799999999@s.whatsapp.net"));
+
+    expect(sendMessage).toHaveBeenCalledTimes(1);
+  });
 });

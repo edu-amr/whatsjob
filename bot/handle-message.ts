@@ -3,6 +3,7 @@ import type { WAMessage, WASocket } from "baileys";
 import { getDatabase } from "@/db/client";
 
 import { answer, type Memory } from "./conversation";
+import { isSamePhone } from "./phone";
 
 const MAX_AGE_SECONDS = 10 * 60;
 const RATE_WINDOW_MS = 10 * 60_000;
@@ -41,7 +42,7 @@ function isAllowed(phone: string | null) {
   const allowed = process.env.BOT_ALLOWED_PHONES;
   if (!allowed) return true;
 
-  return phone !== null && allowed.split(",").some((value) => value.trim() === phone);
+  return phone !== null && allowed.split(",").some((value) => isSamePhone(value, phone));
 }
 
 export async function handleMessage(socket: WASocket, received: WAMessage) {
@@ -53,7 +54,11 @@ export async function handleMessage(socket: WASocket, received: WAMessage) {
   if (fromMe || !chatId || !isPrivate || !text || age > MAX_AGE_SECONDS) return;
 
   const phone = getPhone(chatId, remoteJidAlt);
-  if (!isAllowed(phone) || !isWithinRate(chatId)) return;
+  if (!isAllowed(phone)) {
+    console.warn(`Mensagem ignorada: final ${phone?.slice(-4)} fora de BOT_ALLOWED_PHONES`);
+    return;
+  }
+  if (!isWithinRate(chatId)) return;
 
   const memory = memories.get(chatId) ?? { history: [], offer: null };
   memories.set(chatId, memory);
