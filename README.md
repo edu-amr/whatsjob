@@ -57,7 +57,15 @@ O `render.yaml` cria um serviço web com disco. Disco exige plano pago (cerca de
 
 1. No Render, crie um **Blueprint** apontando para o repositório.
 2. Preencha as variáveis pedidas.
-3. Abra os logs e leia o QR com o número do bot.
+3. Abra os logs do serviço no Render (aba **Logs**) e leia o QR no celular do bot, em
+   **Aparelhos conectados**. O QR nunca aparece no site.
+
+Sem `BOT_ALLOWED_PHONES`, o bot responde a qualquer pessoa que chamar o número no privado. Para
+testar, preencha com o seu número. Quem tem acesso à conta do Render controla a sessão do
+WhatsApp, então proteja essa conta com verificação em duas etapas.
+
+Quedas reconectam sozinhas. Se o aparelho for desconectado pelo celular, um QR novo aparece nos
+logs. Se outra instância assumir a mesma sessão, o bot para até o serviço reiniciar.
 
 Sem o disco, o banco e a sessão do WhatsApp se perdem a cada deploy.
 

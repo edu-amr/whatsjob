@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 import makeWASocket, { DisconnectReason, useMultiFileAuthState, type WASocket } from "baileys";
@@ -9,7 +9,6 @@ import { storageDir } from "@/db/client";
 
 import { handleMessage } from "./handle-message";
 
-const FINAL_CODES: number[] = [DisconnectReason.loggedOut, DisconnectReason.connectionReplaced];
 const loadAuthState = useMultiFileAuthState;
 
 export async function connectWhatsApp(onSocket: (socket: WASocket | null) => void) {
@@ -39,7 +38,9 @@ export async function connectWhatsApp(onSocket: (socket: WASocket | null) => voi
       const code = error?.output?.statusCode;
       console.warn(`WhatsApp desconectado (${code})`);
 
-      if (!code || !FINAL_CODES.includes(code)) {
+      if (code === DisconnectReason.loggedOut) rmSync(folder, { recursive: true, force: true });
+
+      if (code !== DisconnectReason.connectionReplaced) {
         setTimeout(() => connectWhatsApp(onSocket), 5000);
       }
     }
